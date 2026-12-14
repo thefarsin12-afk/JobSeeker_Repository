@@ -82,15 +82,12 @@ WSGI_APPLICATION = 'JobBridge.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': "job_seeker_db",
-        'USER': 'root',
-        'PASSWORD':os.getenv("PASSWORD"),
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'jobb.db',
+        'USER': 'postgres',
+        'PASSWORD':"Password@123",
         'HOST': 'localhost',
-        'PORT': '3306',
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        }
+        'PORT': '5432',
     }
 }
 
@@ -140,3 +137,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+AUTH_USER_MODEL = 'account.User'
