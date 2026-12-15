@@ -6,10 +6,10 @@ POST http://127.0.0.1:8000/accounts/employee/
 Content-Type: application/json
 
 {
-    "username":"alex",
-    "emali":"alex@123",
-    "password":"alex@gmail.com",
-    "phone":4532789078
+    "username":"febin",
+    "emali":"febin@gmail.com",
+    "password":"febin@123",
+    "phone":4532789075
 }
 
 # emplyee token generting
@@ -18,8 +18,24 @@ POST http://127.0.0.1:8000/accounts/employee/login/
 Content-Type: application/json
 
 {
-    "username":"alex",
-    "password":"alex@gmail.com"
+    "username":"febin",
+    "password":"febin@123"
+}
+
+# employee profile update view
+###
+PUT http://127.0.0.1:8000/accounts/employee/profile/
+Content-Type: application/json
+Authorization: Token e09971a0cc6582d83eb1dd6fc6636f4fcf87fa4b
+
+{
+    "date_of_birth": "2003-05-15",
+    "bio": "Python Django Full Stack Developer passionate about building REST APIs and web applications.",
+    "gender": "male",
+    "department": "Computer Science",
+    "qualification": "Bachelor of Arts",
+    "linkedin_url": "https://www.linkedin.com/in/example",
+    "github_url": "https://github.com/example"
 }
 
 #job_seeker register view
@@ -28,10 +44,10 @@ POST http://127.0.0.1:8000/accounts/jobseeker/
 Content-Type: application/json
 
 {
-    "username":"ahamad",
-    "email":"ahamad@gmail.com",
-    "password":"ahamd@123",
-    "phone":8378927849
+    "username":"abin",
+    "email":"abin@gmail.com",
+    "password":"abin@123",
+    "phone":8378927149
 }
 
 # job seeker jwt token gereating
@@ -40,8 +56,8 @@ POST http://127.0.0.1:8000/accounts/jobseeker/login/
 Content-Type: application/json
 
 {
-    "username":"ahamad",
-    "password":"ahamd@123"
+    "username":"abin",
+    "password":"abin@123"
 }
 
 #job seeker jwt token refresh
@@ -53,3 +69,18 @@ Content-Type: application/json
     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQwNDYyMywiaWF0IjoxNzk3MzE4MjIzLCJqdGkiOiI2YWZkYTEyNWQwYmI0N2ZmODA5ZmMyOTE1ODdiOWFjZSIsInVzZXJfaWQiOiIzIn0.y2Ki4hDfo22vkB5V5VZ13to4kZaUL4XpSkwuUhLS3EQ"
 }
 
+# job_seeker profile update view
+###
+PUT http://127.0.0.1:8000/accounts/jobseeker/profile/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzU1ODc3LCJpYXQiOjE3OTczNTU1NzcsImp0aSI6IjVkZDQxMGUwMGNiYjQ3NzI4MzkwMzExZTYyZGY2NDgwIiwidXNlcl9pZCI6IjUifQ.yAqJRhutSrknkXFwpOxHYJ8Vg_OBcdYRdIZJdX1dQrs
+
+{
+    "date_of_birth": "2003-05-15",
+    "bio": "Motivated Python Django Developer interested in backend development and REST API development.",
+    "gender": "male",
+    "department": "Software Development",
+    "qualification": "Bachelor of Arts",
+    "linkedin_url": "https://www.linkedin.com/in/example",
+    "github_url": "https://github.com/example"
+}

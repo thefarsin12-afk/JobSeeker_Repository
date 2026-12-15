@@ -2,6 +2,8 @@ from django.db import models
 
 from django.contrib.auth.models import AbstractUser
 
+from django.db.models.signals import post_save
+
 class User(AbstractUser):
 
     phone = models.CharField(max_length=15,unique=True)
@@ -16,7 +18,7 @@ class User(AbstractUser):
                             choices=ROLE_CHOICES,
                             default="job_seeker")
 
-class EmployeeProfile:
+class EmployeeProfile(models.Model):
     
         date_of_birth = models.DateField(null=True,blank=True)
         
@@ -41,7 +43,7 @@ class EmployeeProfile:
     
         github_url = models.URLField(null=True)
 
-class JobSeekerProfile:
+class JobSeekerProfile(models.Model):
     
         date_of_birth = models.DateField(null=True,blank=True)
         
@@ -66,4 +68,16 @@ class JobSeekerProfile:
     
         github_url = models.URLField(null=True)
 
-        
+def create_profiel(sender,instance,created,*args,**kwargs):
+
+       if created:
+
+            if instance.role == "employer":
+
+                EmployeeProfile.objects.create(employee=instance)
+
+            elif instance.role == "job_seeker":
+
+                  JobSeekerProfile.objects.create(job_seeker=instance)
+
+post_save.connect(create_profiel,sender=User)                  
