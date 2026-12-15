@@ -1,0 +1,55 @@
+#===== ACCOUNT APPLICATION API =====
+
+# employee register api
+###
+POST http://127.0.0.1:8000/accounts/employee/
+Content-Type: application/json
+
+{
+    "username":"alex",
+    "emali":"alex@123",
+    "password":"alex@gmail.com",
+    "phone":4532789078
+}
+
+# emplyee token generting
+###
+POST http://127.0.0.1:8000/accounts/employee/login/
+Content-Type: application/json
+
+{
+    "username":"alex",
+    "password":"alex@gmail.com"
+}
+
+#job_seeker register view
+###
+POST http://127.0.0.1:8000/accounts/jobseeker/
+Content-Type: application/json
+
+{
+    "username":"ahamad",
+    "email":"ahamad@gmail.com",
+    "password":"ahamd@123",
+    "phone":8378927849
+}
+
+# job seeker jwt token gereating
+###
+POST http://127.0.0.1:8000/accounts/jobseeker/login/
+Content-Type: application/json
+
+{
+    "username":"ahamad",
+    "password":"ahamd@123"
+}
+
+#job seeker jwt token refresh
+###
+POST http://127.0.0.1:8000/accounts/jobseeker/login/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQwNDYyMywiaWF0IjoxNzk3MzE4MjIzLCJqdGkiOiI2YWZkYTEyNWQwYmI0N2ZmODA5ZmMyOTE1ODdiOWFjZSIsInVzZXJfaWQiOiIzIn0.y2Ki4hDfo22vkB5V5VZ13to4kZaUL4XpSkwuUhLS3EQ"
+}
+
